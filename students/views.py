@@ -1,0 +1,145 @@
+from django.shortcuts import get_object_or_404
+
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+
+from .models import Student
+from .serializers import StudentSerializer
+from courses.models import Course
+
+
+class StudentListCreateAPIView(APIView):
+
+    def get(self, request):
+
+        students = Student.objects.select_related('course').all()
+
+        student_name = request.query_params.get('student_name')
+        batch = request.query_params.get('batch')
+        enrollment_number = request.query_params.get('enrollmentNumber')
+        course_id = request.query_params.get('course_id')
+
+        if student_name:
+            students = students.filter(
+                student_Name__icontains=student_name
+            )
+
+        if batch:
+            students = students.filter(
+                batch__icontains=batch
+            )
+
+        if enrollment_number:
+            students = students.filter(
+                enrollmentNumber__icontains=enrollment_number
+            )
+
+        if course_id:
+            students = students.filter(
+                course_id=course_id
+            )
+
+        serializer = StudentSerializer(students, many=True)
+
+        return Response(serializer.data)
+
+    # CREATE STUDENT
+    def post(self, request):
+
+        serializer = StudentSerializer(data=request.data)
+
+        if serializer.is_valid():
+            serializer.save()
+
+            return Response(
+                serializer.data,
+                status=status.HTTP_201_CREATED
+            )
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+
+class StudentDetailAPIView(APIView):
+
+    # GET STUDENT BY ID
+    def get(self, request, pk):
+
+        student = get_object_or_404(
+            Student.objects.select_related('course'),
+            pk=pk
+        )
+
+        serializer = StudentSerializer(student)
+
+        return Response(serializer.data)
+
+    def put(self, request, pk):
+
+        student = get_object_or_404(Student, pk=pk)
+
+        serializer = StudentSerializer(
+            student,
+            data=request.data
+        )
+
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    # PARTIAL UPDATE STUDENT
+    def patch(self, request, pk):
+
+        student = get_object_or_404(Student, pk=pk)
+
+        serializer = StudentSerializer(
+            student,
+            data=request.data,
+            partial=True
+        )
+
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+
+        return Response(
+            serializer.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+
+class StudentsByCourseAPIView(APIView):
+
+    # GET STUDENTS BY COURSE
+    def get(self, request, course_id):
+
+        course = get_object_or_404(Course, pk=course_id)
+
+        students = Student.objects.filter(
+            course=course
+        ).select_related('course')
+
+        student_name = request.query_params.get('student_name')
+        batch = request.query_params.get('batch')
+
+        if student_name:
+            students = students.filter(
+                student_Name__icontains=student_name
+            )
+
+        if batch:
+            students = students.filter(
+                batch__icontains=batch
+            )
+
+        serializer = StudentSerializer(students, many=True)
+
+        return Response(serializer.data)
