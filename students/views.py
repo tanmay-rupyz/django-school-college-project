@@ -44,7 +44,6 @@ class StudentListCreateAPIView(APIView):
 
         return Response(serializer.data)
 
-    # CREATE STUDENT
     def post(self, request):
 
         serializer = StudentSerializer(data=request.data)
@@ -65,7 +64,6 @@ class StudentListCreateAPIView(APIView):
 
 class StudentDetailAPIView(APIView):
 
-    # GET STUDENT BY ID
     def get(self, request, pk):
 
         student = get_object_or_404(
@@ -95,7 +93,6 @@ class StudentDetailAPIView(APIView):
             status=status.HTTP_400_BAD_REQUEST
         )
 
-    # PARTIAL UPDATE STUDENT
     def patch(self, request, pk):
 
         student = get_object_or_404(Student, pk=pk)
@@ -118,7 +115,6 @@ class StudentDetailAPIView(APIView):
 
 class StudentsByCourseAPIView(APIView):
 
-    # GET STUDENTS BY COURSE
     def get(self, request, course_id):
 
         course = get_object_or_404(Course, pk=course_id)

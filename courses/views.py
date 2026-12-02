@@ -10,7 +10,6 @@ from .serializers import CourseSerializer
 
 class CourseListCreateAPIView(APIView):
 
-    # GET ALL COURSES
     def get(self, request):
 
         courses = Course.objects.all()
@@ -26,7 +25,6 @@ class CourseListCreateAPIView(APIView):
 
         return Response(serializer.data)
 
-    # CREATE COURSE
     def post(self, request):
 
         serializer = CourseSerializer(data=request.data)
@@ -47,7 +45,6 @@ class CourseListCreateAPIView(APIView):
 
 class CourseDetailAPIView(APIView):
 
-    # GET COURSE BY ID
     def get(self, request, pk):
 
         course = get_object_or_404(Course, pk=pk)
@@ -73,5 +70,3 @@ class CourseDetailAPIView(APIView):
             serializer.errors,
             status=status.HTTP_400_BAD_REQUEST
         )
-
-   
