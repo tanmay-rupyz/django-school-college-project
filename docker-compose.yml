@@ -1,0 +1,12 @@
+services:
+  backend:
+    image: tanmayrupyz/college-project:latest
+    container_name: college_backend
+
+    ports:
+      - "8000:8000"
+
+    env_file:
+      - .env
+
+    restart: always
