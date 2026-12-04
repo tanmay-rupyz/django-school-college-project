@@ -5,7 +5,10 @@ from courses.models import Course
 class Student(models.Model):
 
     student_Name = models.CharField(max_length=150)
-
+    username = models.CharField(
+        max_length=150,
+        unique=True
+    )
     enrollmentDate = models.DateField()
 
     batch = models.CharField(max_length=50)
@@ -14,7 +17,7 @@ class Student(models.Model):
         max_length=50,
         unique=True
     )
-
+    
     course = models.ForeignKey(
         Course,
         on_delete=models.CASCADE,
@@ -31,3 +34,4 @@ class Student(models.Model):
         ordering = ['student_Name']
         verbose_name = 'Student'
         verbose_name_plural = 'Students'
+        

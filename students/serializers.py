@@ -15,6 +15,7 @@ class StudentSerializer(serializers.ModelSerializer):
         fields = [
             'id',
             'student_Name',
+            'username',
             'enrollmentDate',
             'batch',
             'enrollmentNumber',
@@ -27,5 +28,5 @@ class StudentSerializer(serializers.ModelSerializer):
         read_only_fields = [
             'id',
             'createdAt',
-            'updatedAt'
+            'updatedAt',
         ]

@@ -1,16 +1,18 @@
+from django.db.migrations import serializer
 from django.shortcuts import get_object_or_404
-
+from rest_framework.permissions import AllowAny
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-
+from accounts.permission import IsStudent
+from accounts.permission import IsAdmin
+from rest_framework.decorators import permission_classes
 from .models import Student
 from .serializers import StudentSerializer
 from courses.models import Course
 
-
+@permission_classes([IsAdmin])
 class StudentListCreateAPIView(APIView):
-
     def get(self, request):
 
         students = Student.objects.select_related('course').all()
@@ -55,13 +57,12 @@ class StudentListCreateAPIView(APIView):
                 serializer.data,
                 status=status.HTTP_201_CREATED
             )
-
+        
         return Response(
             serializer.errors,
             status=status.HTTP_400_BAD_REQUEST
         )
-
-
+@permission_classes([IsAdmin])
 class StudentDetailAPIView(APIView):
 
     def get(self, request, pk):
@@ -78,14 +79,16 @@ class StudentDetailAPIView(APIView):
     def put(self, request, pk):
 
         student = get_object_or_404(Student, pk=pk)
-
+        
         serializer = StudentSerializer(
             student,
             data=request.data
         )
 
         if serializer.is_valid():
+
             serializer.save()
+            
             return Response(serializer.data)
 
         return Response(
@@ -112,7 +115,7 @@ class StudentDetailAPIView(APIView):
             status=status.HTTP_400_BAD_REQUEST
         )
 
-
+@permission_classes([IsAdmin])
 class StudentsByCourseAPIView(APIView):
 
     def get(self, request, course_id):
@@ -137,5 +140,21 @@ class StudentsByCourseAPIView(APIView):
             )
 
         serializer = StudentSerializer(students, many=True)
+
+        return Response(serializer.data)
+    
+@permission_classes([IsStudent])
+class StudentProfileAPIView(APIView):
+
+    def get(self, request):
+
+        username = request.user.username
+
+        student = get_object_or_404(
+            Student.objects.select_related('course'),
+            username=username
+        )
+
+        serializer = StudentSerializer(student)
 
         return Response(serializer.data)
