@@ -23,5 +23,5 @@ urlpatterns = [
     path('api/auth/', include('accounts.urls')),
     path('api/courses/', include('courses.urls')),
     path('api/students/', include('students.urls')),
-    path('', health_check, name='health_check'),
+    path('health/', health_check, name='health_check'),
 ]
