@@ -6,11 +6,11 @@ from rest_framework.response import Response
 from rest_framework import status
 from accounts.permission import IsStudent
 from accounts.permission import IsAdmin
-from rest_framework.decorators import permission_classes
+from rest_framework.decorators import api_view, permission_classes
 from .models import Student
 from .serializers import StudentSerializer
 from courses.models import Course
-
+from django.http import JsonResponse
 @permission_classes([IsAdmin])
 class StudentListCreateAPIView(APIView):
     def get(self, request):
@@ -158,3 +158,10 @@ class StudentProfileAPIView(APIView):
         serializer = StudentSerializer(student)
 
         return Response(serializer.data)
+
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def health_check(request):
+    return JsonResponse({'status': 'ok'})
