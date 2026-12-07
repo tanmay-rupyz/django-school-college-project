@@ -1,34 +1,41 @@
+
 services:
   db:
-    image: postgres:17
+    image: ${POSTGRES_IMAGE:-postgres:17}
     environment:
-      POSTGRES_DB: studentdb
-      POSTGRES_USER: admin
-      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: ${DB_NAME:-studentdb}
+      POSTGRES_USER: ${DB_USER:-admin}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-admin123}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U admin -d studentdb"]
-      interval: 5s
-      timeout: 5s
-      retries: 1
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: ${DB_HEALTHCHECK_INTERVAL:-5s}
+      timeout: ${DB_HEALTHCHECK_TIMEOUT:-5s}
+      retries: ${DB_HEALTHCHECK_RETRIES:-5}
 
   backend:
-    image: tanmayrupyz/college-project:latest
+    image: ${BACKEND_IMAGE:-college-project:latest}
+    pull_policy: never
     ports:
-      - "8000:8000"
+      - "${BACKEND_PORT:-8000}:${BACKEND_CONTAINER_PORT:-8000}"
     environment:
-      DB_NAME: studentdb
-      DB_USER: admin
-      DB_PASSWORD: admin123
-      DB_HOST: db
-      DB_PORT: 5432
+      SECRET_KEY: ${SECRET_KEY:-django-insecure-default-key}
+      DEBUG: ${DEBUG:-True}
+      DB_NAME: ${DB_NAME:-studentdb}
+      DB_USER: ${DB_USER:-admin}
+      DB_PASSWORD: ${DB_PASSWORD:-admin123}
+      DB_HOST: ${DB_HOST:-db}
+      DB_PORT: ${DB_PORT:-5432}
     depends_on:
       db:
         condition: service_healthy
     command: >
-      sh -c "python manage.py migrate &&
-             python manage.py runserver 0.0.0.0:8000"
+      sh -c "python manage.py makemigrations &&
+             python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:${BACKEND_CONTAINER_PORT:-8000}"
 
 volumes:
   postgres_data:
