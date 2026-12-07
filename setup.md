@@ -122,6 +122,70 @@ Example:
 http://localhost:9000
 ```
 
+## Step 7: Import Postman Collection and Configure Vault
+
+The project includes a Postman collection containing API requests for testing the Django application.
+
+### 1. Import the Postman Collection
+
+1. Open Postman.
+2. Click **Import**.
+3. Select **Files**.
+4. Navigate to the cloned project directory.
+5. Open the `postman` folder.
+6. Select `college-project.postman_collection.json`.
+7. Click **Import**.
+
+The project API collection will now appear in your Postman workspace.
+
+### 2. Configure Postman Vault Variables
+
+Two authentication tokens are required to test all the APIs:
+
+| Vault variable | Purpose |
+|---|---|
+| `adminToken` | Authentication token for Admin APIs |
+| `studentToken` | Authentication token for Student APIs |
+
+You must obtain these tokens by logging in through the corresponding APIs.
+
+**Generate the Admin token:**
+
+1. Start the project using the instructions in `run.md`.
+2. Open the imported Postman collection.
+3. Find and execute the Admin Login API.
+4. Enter the Admin login credentials.
+5. Click **Send**.
+6. Copy the authentication token from the response.
+
+**Generate the Student token:**
+
+1. Find and execute the Student Login API.
+2. Enter the Student login credentials.
+3. Click **Send**.
+4. Copy the authentication token from the response.
+
+### 3. Save Tokens in Postman Vault
+
+Open Postman's **Vault** (Local Vault) and add these two secrets:
+
+| Key | Value |
+|---|---|
+| `adminToken` | Token received from Admin Login |
+| `studentToken` | Token received from Student Login |
+
+Make sure the key names match exactly, including capitalization.
+
+If the collection uses `{{vault:adminToken}}` and `{{vault:studentToken}}`, these secrets can be referenced directly in the requests.
+
+If the collection instead uses `{{adminToken}}` and `{{studentToken}}`, open the collection's **Variables** section, mark the corresponding variables as **Secure**, and link each variable to its matching Vault secret.
+
+**Important:** Do not put actual authentication tokens in the exported Postman collection or commit them to GitHub. Each user should generate and configure their own tokens.
+
+### Setup Complete
+
+The Postman collection is imported and the required authentication tokens are configured. You can now use the collection to test the project APIs.
+
 ## Setup Complete
 
 Your Django application and PostgreSQL database are now configured and running through Docker Compose.
