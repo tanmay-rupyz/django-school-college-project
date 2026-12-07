@@ -1,0 +1,1678 @@
+{
+  "info": {
+    "_collection_link": "https://go.postman.co/collection/60673356-576d5e2d-f26e-4b41-97de-3aabdb4c77a7?source=collection_link",
+    "_exporter_id": "60673356",
+    "_postman_id": "576d5e2d-f26e-4b41-97de-3aabdb4c77a7",
+    "name": "college-student-project",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "item": [
+        {
+          "auth": {
+            "bearer": [
+              {
+                "key": "token",
+                "type": "string",
+                "value": "{{vault:adminToken}}"
+              }
+            ],
+            "type": "bearer"
+          },
+          "item": [
+            {
+              "name": "getAllCourses",
+              "request": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "admin",
+                    ""
+                  ],
+                  "port": "8000",
+                  "protocol": "http",
+                  "raw": "http://127.0.0.1:8000/api/courses/admin/"
+                }
+              },
+              "response": [
+                {
+                  "_postman_previewlanguage": "json",
+                  "body": "[\n  {\n    \"id\": 1,\n    \"course_name\": \"Python Development\",\n    \"createdAt\": \"2026-12-01T17:29:52.765612Z\",\n    \"updatedAt\": \"2026-12-01T17:29:52.765634Z\"\n  }\n]",
+                  "code": 200,
+                  "cookie": [],
+                  "header": [
+                    {
+                      "key": "Date",
+                      "value": "Tue, 01 Dec 2026 17:30:18 GMT"
+                    },
+                    {
+                      "key": "Server",
+                      "value": "WSGIServer/0.2 CPython/3.13.5"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Accept, Cookie"
+                    },
+                    {
+                      "key": "Allow",
+                      "value": "GET, POST, HEAD, OPTIONS"
+                    },
+                    {
+                      "key": "X-Frame-Options",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "129"
+                    },
+                    {
+                      "key": "X-Content-Type-Options",
+                      "value": "nosniff"
+                    },
+                    {
+                      "key": "Referrer-Policy",
+                      "value": "same-origin"
+                    },
+                    {
+                      "key": "Cross-Origin-Opener-Policy",
+                      "value": "same-origin"
+                    }
+                  ],
+                  "name": "getAllCourses",
+                  "originalRequest": {
+                    "header": [],
+                    "method": "GET",
+                    "url": {
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "path": [
+                        "api",
+                        "courses",
+                        ""
+                      ],
+                      "port": "8000",
+                      "protocol": "http",
+                      "raw": "http://127.0.0.1:8000/api/courses/"
+                    }
+                  },
+                  "status": "OK"
+                }
+              ]
+            },
+            {
+              "name": "get-by-id",
+              "request": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "admin",
+                    "1",
+                    ""
+                  ],
+                  "port": "8000",
+                  "protocol": "http",
+                  "raw": "http://127.0.0.1:8000/api/courses/admin/1/"
+                }
+              },
+              "response": [
+                {
+                  "_postman_previewlanguage": "json",
+                  "body": "{\n  \"id\": 1,\n  \"course_name\": \"Python Development\",\n  \"createdAt\": \"2026-12-01T17:29:52.765612Z\",\n  \"updatedAt\": \"2026-12-01T17:29:52.765634Z\"\n}",
+                  "code": 200,
+                  "cookie": [],
+                  "header": [
+                    {
+                      "key": "Date",
+                      "value": "Tue, 01 Dec 2026 17:45:33 GMT"
+                    },
+                    {
+                      "key": "Server",
+                      "value": "WSGIServer/0.2 CPython/3.13.5"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Accept, Cookie"
+                    },
+                    {
+                      "key": "Allow",
+                      "value": "GET, PUT, PATCH, HEAD, OPTIONS"
+                    },
+                    {
+                      "key": "X-Frame-Options",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "127"
+                    },
+                    {
+                      "key": "X-Content-Type-Options",
+                      "value": "nosniff"
+                    },
+                    {
+                      "key": "Referrer-Policy",
+                      "value": "same-origin"
+                    },
+                    {
+                      "key": "Cross-Origin-Opener-Policy",
+                      "value": "same-origin"
+                    }
+                  ],
+                  "name": "get-by-id",
+                  "originalRequest": {
+                    "header": [],
+                    "method": "GET",
+                    "url": {
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "path": [
+                        "api",
+                        "courses",
+                        "1"
+                      ],
+                      "port": "8000",
+                      "protocol": "http",
+                      "raw": "http://127.0.0.1:8000/api/courses/1"
+                    }
+                  },
+                  "status": "OK"
+                }
+              ]
+            },
+            {
+              "name": "create-course",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n    \"course_name\": \"Django Development\"\n}"
+                },
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    ""
+                  ],
+                  "port": "8000",
+                  "protocol": "http",
+                  "raw": "http://127.0.0.1:8000/api/courses/"
+                }
+              },
+              "response": [
+                {
+                  "_postman_previewlanguage": "json",
+                  "body": "{\n  \"id\": 1,\n  \"course_name\": \"Python Development\",\n  \"createdAt\": \"2026-12-01T17:29:52.765612Z\",\n  \"updatedAt\": \"2026-12-01T17:29:52.765634Z\"\n}",
+                  "code": 201,
+                  "cookie": [],
+                  "header": [
+                    {
+                      "key": "Date",
+                      "value": "Tue, 01 Dec 2026 17:29:52 GMT"
+                    },
+                    {
+                      "key": "Server",
+                      "value": "WSGIServer/0.2 CPython/3.13.5"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Accept, Cookie"
+                    },
+                    {
+                      "key": "Allow",
+                      "value": "GET, POST, HEAD, OPTIONS"
+                    },
+                    {
+                      "key": "X-Frame-Options",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "127"
+                    },
+                    {
+                      "key": "X-Content-Type-Options",
+                      "value": "nosniff"
+                    },
+                    {
+                      "key": "Referrer-Policy",
+                      "value": "same-origin"
+                    },
+                    {
+                      "key": "Cross-Origin-Opener-Policy",
+                      "value": "same-origin"
+                    }
+                  ],
+                  "name": "create-course",
+                  "originalRequest": {
+                    "body": {
+                      "mode": "raw",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      },
+                      "raw": "{\n    \"course_name\": \"Python Development\"\n}"
+                    },
+                    "header": [],
+                    "method": "POST",
+                    "url": {
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "path": [
+                        "api",
+                        "courses",
+                        ""
+                      ],
+                      "port": "8000",
+                      "protocol": "http",
+                      "raw": "http://127.0.0.1:8000/api/courses/"
+                    }
+                  },
+                  "status": "Created"
+                },
+                {
+                  "_postman_previewlanguage": "json",
+                  "body": "{\n  \"id\": 2,\n  \"course_name\": \"Django Development\",\n  \"createdAt\": \"2026-12-03T05:24:08.419738Z\",\n  \"updatedAt\": \"2026-12-03T05:24:08.419764Z\"\n}",
+                  "code": 201,
+                  "cookie": [],
+                  "header": [
+                    {
+                      "key": "Date",
+                      "value": "Thu, 03 Dec 2026 05:24:08 GMT"
+                    },
+                    {
+                      "key": "Server",
+                      "value": "WSGIServer/0.2 CPython/3.13.5"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Accept"
+                    },
+                    {
+                      "key": "Allow",
+                      "value": "GET, POST, HEAD, OPTIONS"
+                    },
+                    {
+                      "key": "X-Frame-Options",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "127"
+                    },
+                    {
+                      "key": "X-Content-Type-Options",
+                      "value": "nosniff"
+                    },
+                    {
+                      "key": "Referrer-Policy",
+                      "value": "same-origin"
+                    },
+                    {
+                      "key": "Cross-Origin-Opener-Policy",
+                      "value": "same-origin"
+                    }
+                  ],
+                  "name": "create-course",
+                  "originalRequest": {
+                    "body": {
+                      "mode": "raw",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      },
+                      "raw": "{\n    \"course_name\": \"Django Development\"\n}"
+                    },
+                    "header": [],
+                    "method": "POST",
+                    "url": {
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "path": [
+                        "api",
+                        "courses",
+                        "admin",
+                        ""
+                      ],
+                      "port": "8000",
+                      "protocol": "http",
+                      "raw": "http://127.0.0.1:8000/api/courses/admin/"
+                    }
+                  },
+                  "status": "Created"
+                }
+              ]
+            },
+            {
+              "name": "update-course",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n    \"course_name\": \"Advanced Django Development\"\n}"
+                },
+                "header": [],
+                "method": "PUT",
+                "url": {
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "2",
+                    ""
+                  ],
+                  "port": "8000",
+                  "protocol": "http",
+                  "raw": "http://127.0.0.1:8000/api/courses/2/"
+                }
+              },
+              "response": [
+                {
+                  "_postman_previewlanguage": "json",
+                  "body": "{\n  \"id\": 1,\n  \"course_name\": \"Advanced Python Development\",\n  \"createdAt\": \"2026-12-01T17:29:52.765612Z\",\n  \"updatedAt\": \"2026-12-01T17:49:22.424815Z\"\n}",
+                  "code": 200,
+                  "cookie": [],
+                  "header": [
+                    {
+                      "key": "Date",
+                      "value": "Tue, 01 Dec 2026 17:49:22 GMT"
+                    },
+                    {
+                      "key": "Server",
+                      "value": "WSGIServer/0.2 CPython/3.13.5"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Accept, Cookie"
+                    },
+                    {
+                      "key": "Allow",
+                      "value": "GET, PUT, HEAD, OPTIONS"
+                    },
+                    {
+                      "key": "X-Frame-Options",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "136"
+                    },
+                    {
+                      "key": "X-Content-Type-Options",
+                      "value": "nosniff"
+                    },
+                    {
+                      "key": "Referrer-Policy",
+                      "value": "same-origin"
+                    },
+                    {
+                      "key": "Cross-Origin-Opener-Policy",
+                      "value": "same-origin"
+                    }
+                  ],
+                  "name": "update-course",
+                  "originalRequest": {
+                    "body": {
+                      "mode": "raw",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      },
+                      "raw": "{\n    \"course_name\": \"Advanced Python Development\"\n}"
+                    },
+                    "header": [],
+                    "method": "PUT",
+                    "url": {
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "path": [
+                        "api",
+                        "courses",
+                        "1",
+                        ""
+                      ],
+                      "port": "8000",
+                      "protocol": "http",
+                      "raw": "http://127.0.0.1:8000/api/courses/1/"
+                    }
+                  },
+                  "status": "OK"
+                }
+              ]
+            }
+          ],
+          "name": "Admin-APIs"
+        },
+        {
+          "auth": {
+            "bearer": [
+              {
+                "key": "token",
+                "type": "string",
+                "value": "{{vault:studentToken}}"
+              }
+            ],
+            "type": "bearer"
+          },
+          "item": [
+            {
+              "name": "get-all-courses",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n    \"student_Name\": \"Rahul Sharma\",\n    \"enrollmentDate\": \"2026-01-15\",\n    \"batch\": \"2026-A\",\n    \"enrollmentNumber\": \"STU001\",\n    \"course\": 1\n}"
+                },
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "student"
+                  ],
+                  "port": "8000",
+                  "protocol": "http",
+                  "raw": "http://127.0.0.1:8000/api/courses/student"
+                }
+              },
+              "response": [
+                {
+                  "_postman_previewlanguage": "json",
+                  "body": "[\n  {\n    \"id\": 1,\n    \"course_name\": \"Advanced Python Development\",\n    \"createdAt\": \"2026-12-01T17:29:52.765612Z\",\n    \"updatedAt\": \"2026-12-01T17:49:22.424815Z\"\n  }\n]",
+                  "code": 200,
+                  "cookie": [],
+                  "header": [
+                    {
+                      "key": "Date",
+                      "value": "Thu, 03 Dec 2026 04:56:59 GMT"
+                    },
+                    {
+                      "key": "Server",
+                      "value": "WSGIServer/0.2 CPython/3.13.5"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Accept"
+                    },
+                    {
+                      "key": "Allow",
+                      "value": "GET, HEAD, OPTIONS"
+                    },
+                    {
+                      "key": "X-Frame-Options",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "138"
+                    },
+                    {
+                      "key": "X-Content-Type-Options",
+                      "value": "nosniff"
+                    },
+                    {
+                      "key": "Referrer-Policy",
+                      "value": "same-origin"
+                    },
+                    {
+                      "key": "Cross-Origin-Opener-Policy",
+                      "value": "same-origin"
+                    }
+                  ],
+                  "name": "get-all-courses",
+                  "originalRequest": {
+                    "body": {
+                      "mode": "raw",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      },
+                      "raw": "{\n    \"student_Name\": \"Rahul Sharma\",\n    \"enrollmentDate\": \"2026-01-15\",\n    \"batch\": \"2026-A\",\n    \"enrollmentNumber\": \"STU001\",\n    \"course\": 1\n}"
+                    },
+                    "header": [],
+                    "method": "GET",
+                    "url": {
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "path": [
+                        "api",
+                        "courses",
+                        "student"
+                      ],
+                      "port": "8000",
+                      "protocol": "http",
+                      "raw": "http://127.0.0.1:8000/api/courses/student"
+                    }
+                  },
+                  "status": "OK"
+                }
+              ]
+            }
+          ],
+          "name": "Student-APIs"
+        }
+      ],
+      "name": "courses"
+    },
+    {
+      "item": [
+        {
+          "auth": {
+            "bearer": [
+              {
+                "key": "token",
+                "type": "string",
+                "value": "{{vault:adminToken}}"
+              }
+            ],
+            "type": "bearer"
+          },
+          "item": [
+            {
+              "name": "get-all-students",
+              "request": {
+                "auth": {
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "type": "string",
+                      "value": "{{json_web_token_1ahs}}"
+                    }
+                  ],
+                  "type": "bearer"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n    \"student_Name\": \"Rahul Sharma\",\n    \"enrollmentDate\": \"2026-01-15\",\n    \"batch\": \"2026-A\",\n    \"enrollmentNumber\": \"STU001\",\n    \"course\": 1\n}"
+                },
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "admin",
+                    ""
+                  ],
+                  "port": "8000",
+                  "protocol": "http",
+                  "raw": "http://127.0.0.1:8000/api/students/admin/"
+                }
+              },
+              "response": [
+                {
+                  "_postman_previewlanguage": "json",
+                  "body": "[\n  {\n    \"id\": 1,\n    \"student_Name\": \"Rahul Sharma\",\n    \"enrollmentDate\": \"2026-01-15\",\n    \"batch\": \"2026-A\",\n    \"enrollmentNumber\": \"STU001\",\n    \"course\": 1,\n    \"course_name\": \"Python Development\",\n    \"createdAt\": \"2026-12-01T17:31:18.271454Z\",\n    \"updatedAt\": \"2026-12-01T17:31:18.271465Z\"\n  }\n]",
+                  "code": 200,
+                  "cookie": [],
+                  "header": [
+                    {
+                      "key": "Date",
+                      "value": "Tue, 01 Dec 2026 17:32:20 GMT"
+                    },
+                    {
+                      "key": "Server",
+                      "value": "WSGIServer/0.2 CPython/3.13.5"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Accept, Cookie"
+                    },
+                    {
+                      "key": "Allow",
+                      "value": "GET, POST, HEAD, OPTIONS"
+                    },
+                    {
+                      "key": "X-Frame-Options",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "245"
+                    },
+                    {
+                      "key": "X-Content-Type-Options",
+                      "value": "nosniff"
+                    },
+                    {
+                      "key": "Referrer-Policy",
+                      "value": "same-origin"
+                    },
+                    {
+                      "key": "Cross-Origin-Opener-Policy",
+                      "value": "same-origin"
+                    }
+                  ],
+                  "name": "get-all-students",
+                  "originalRequest": {
+                    "body": {
+                      "mode": "raw",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      },
+                      "raw": "{\n    \"student_Name\": \"Rahul Sharma\",\n    \"enrollmentDate\": \"2026-01-15\",\n    \"batch\": \"2026-A\",\n    \"enrollmentNumber\": \"STU001\",\n    \"course\": 1\n}"
+                    },
+                    "header": [],
+                    "method": "GET",
+                    "url": {
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "path": [
+                        "api",
+                        "students",
+                        ""
+                      ],
+                      "port": "8000",
+                      "protocol": "http",
+                      "raw": "http://127.0.0.1:8000/api/students/"
+                    }
+                  },
+                  "status": "OK"
+                }
+              ]
+            },
+            {
+              "name": "get-by-id",
+              "request": {
+                "auth": {
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "type": "string",
+                      "value": "{{json_web_token_1ahs}}"
+                    }
+                  ],
+                  "type": "bearer"
+                },
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "1"
+                  ],
+                  "port": "8000",
+                  "protocol": "http",
+                  "raw": "http://127.0.0.1:8000/api/students/1"
+                }
+              },
+              "response": [
+                {
+                  "_postman_previewlanguage": "json",
+                  "body": "{\n  \"id\": 1,\n  \"student_Name\": \"Rahul Sharma\",\n  \"enrollmentDate\": \"2026-01-15\",\n  \"batch\": \"2026-A\",\n  \"enrollmentNumber\": \"STU001\",\n  \"course\": 1,\n  \"course_name\": \"Python Development\",\n  \"createdAt\": \"2026-12-01T17:31:18.271454Z\",\n  \"updatedAt\": \"2026-12-01T17:31:18.271465Z\"\n}",
+                  "code": 200,
+                  "cookie": [],
+                  "header": [
+                    {
+                      "key": "Date",
+                      "value": "Tue, 01 Dec 2026 17:33:47 GMT"
+                    },
+                    {
+                      "key": "Server",
+                      "value": "WSGIServer/0.2 CPython/3.13.5"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Accept, Cookie"
+                    },
+                    {
+                      "key": "Allow",
+                      "value": "GET, PUT, PATCH, HEAD, OPTIONS"
+                    },
+                    {
+                      "key": "X-Frame-Options",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "243"
+                    },
+                    {
+                      "key": "X-Content-Type-Options",
+                      "value": "nosniff"
+                    },
+                    {
+                      "key": "Referrer-Policy",
+                      "value": "same-origin"
+                    },
+                    {
+                      "key": "Cross-Origin-Opener-Policy",
+                      "value": "same-origin"
+                    }
+                  ],
+                  "name": "get-by-id",
+                  "originalRequest": {
+                    "header": [],
+                    "method": "GET",
+                    "url": {
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "path": [
+                        "api",
+                        "students",
+                        "1"
+                      ],
+                      "port": "8000",
+                      "protocol": "http",
+                      "raw": "http://127.0.0.1:8000/api/students/1"
+                    }
+                  },
+                  "status": "OK"
+                }
+              ]
+            },
+            {
+              "name": "create-student",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n    \"student_Name\": \"Aarti Sharma\",\n    \"enrollmentDate\": \"2026-01-15\",\n    \"batch\": \"2026-A\",\n    \"enrollmentNumber\": \"STU002\",\n    \"course\": 1\n}"
+                },
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "admin",
+                    ""
+                  ],
+                  "port": "8000",
+                  "protocol": "http",
+                  "raw": "http://127.0.0.1:8000/api/students/admin/"
+                }
+              },
+              "response": [
+                {
+                  "_postman_previewlanguage": "json",
+                  "body": "{\n  \"id\": 1,\n  \"student_Name\": \"Rahul Sharma\",\n  \"enrollmentDate\": \"2026-01-15\",\n  \"batch\": \"2026-A\",\n  \"enrollmentNumber\": \"STU001\",\n  \"course\": 1,\n  \"course_name\": \"Python Development\",\n  \"createdAt\": \"2026-12-01T17:31:18.271454Z\",\n  \"updatedAt\": \"2026-12-01T17:31:18.271465Z\"\n}",
+                  "code": 201,
+                  "cookie": [],
+                  "header": [
+                    {
+                      "key": "Date",
+                      "value": "Tue, 01 Dec 2026 17:31:18 GMT"
+                    },
+                    {
+                      "key": "Server",
+                      "value": "WSGIServer/0.2 CPython/3.13.5"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Accept, Cookie"
+                    },
+                    {
+                      "key": "Allow",
+                      "value": "GET, POST, HEAD, OPTIONS"
+                    },
+                    {
+                      "key": "X-Frame-Options",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "243"
+                    },
+                    {
+                      "key": "X-Content-Type-Options",
+                      "value": "nosniff"
+                    },
+                    {
+                      "key": "Referrer-Policy",
+                      "value": "same-origin"
+                    },
+                    {
+                      "key": "Cross-Origin-Opener-Policy",
+                      "value": "same-origin"
+                    }
+                  ],
+                  "name": "create-student",
+                  "originalRequest": {
+                    "body": {
+                      "mode": "raw",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      },
+                      "raw": "{\n    \"student_Name\": \"Rahul Sharma\",\n    \"enrollmentDate\": \"2026-01-15\",\n    \"batch\": \"2026-A\",\n    \"enrollmentNumber\": \"STU001\",\n    \"course\": 1\n}"
+                    },
+                    "header": [],
+                    "method": "POST",
+                    "url": {
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "path": [
+                        "api",
+                        "students",
+                        ""
+                      ],
+                      "port": "8000",
+                      "protocol": "http",
+                      "raw": "http://127.0.0.1:8000/api/students/"
+                    }
+                  },
+                  "status": "Created"
+                },
+                {
+                  "_postman_previewlanguage": "json",
+                  "body": "{\n  \"id\": 2,\n  \"student_Name\": \"Aarti Sharma\",\n  \"username\": \"aarti\",\n  \"enrollmentDate\": \"2026-01-15\",\n  \"batch\": \"2026-A\",\n  \"enrollmentNumber\": \"STU002\",\n  \"course\": 2,\n  \"course_name\": \"Advanced Django Development\",\n  \"createdAt\": \"2026-12-03T05:33:55.041631Z\",\n  \"updatedAt\": \"2026-12-03T05:33:55.041651Z\"\n}",
+                  "code": 201,
+                  "cookie": [],
+                  "header": [
+                    {
+                      "key": "Date",
+                      "value": "Thu, 03 Dec 2026 05:33:55 GMT"
+                    },
+                    {
+                      "key": "Server",
+                      "value": "WSGIServer/0.2 CPython/3.13.5"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Accept"
+                    },
+                    {
+                      "key": "Allow",
+                      "value": "GET, POST, HEAD, OPTIONS"
+                    },
+                    {
+                      "key": "X-Frame-Options",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "271"
+                    },
+                    {
+                      "key": "X-Content-Type-Options",
+                      "value": "nosniff"
+                    },
+                    {
+                      "key": "Referrer-Policy",
+                      "value": "same-origin"
+                    },
+                    {
+                      "key": "Cross-Origin-Opener-Policy",
+                      "value": "same-origin"
+                    }
+                  ],
+                  "name": "create-student",
+                  "originalRequest": {
+                    "body": {
+                      "mode": "raw",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      },
+                      "raw": "{\n    \"student_Name\": \"Aarti Sharma\",\n    \"username\":\"aarti\",\n    \"enrollmentDate\": \"2026-01-15\",\n    \"batch\": \"2026-A\",\n    \"enrollmentNumber\": \"STU002\",\n    \"course\": 2\n}"
+                    },
+                    "header": [],
+                    "method": "POST",
+                    "url": {
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "path": [
+                        "api",
+                        "students",
+                        "admin",
+                        ""
+                      ],
+                      "port": "8000",
+                      "protocol": "http",
+                      "raw": "http://127.0.0.1:8000/api/students/admin/"
+                    }
+                  },
+                  "status": "Created"
+                }
+              ]
+            },
+            {
+              "name": "get-student-by-course-id",
+              "request": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "admin",
+                    "by-course",
+                    "2"
+                  ],
+                  "port": "8000",
+                  "protocol": "http",
+                  "raw": "http://127.0.0.1:8000/api/students/admin/by-course/2"
+                }
+              },
+              "response": [
+                {
+                  "_postman_previewlanguage": "json",
+                  "body": "[\n  {\n    \"id\": 1,\n    \"student_Name\": \"Rahul Sharma\",\n    \"enrollmentDate\": \"2026-01-15\",\n    \"batch\": \"2026-A\",\n    \"enrollmentNumber\": \"STU001\",\n    \"course\": 1,\n    \"course_name\": \"Python Development\",\n    \"createdAt\": \"2026-12-01T17:31:18.271454Z\",\n    \"updatedAt\": \"2026-12-01T17:31:18.271465Z\"\n  }\n]",
+                  "code": 200,
+                  "cookie": [],
+                  "header": [
+                    {
+                      "key": "Date",
+                      "value": "Tue, 01 Dec 2026 17:34:57 GMT"
+                    },
+                    {
+                      "key": "Server",
+                      "value": "WSGIServer/0.2 CPython/3.13.5"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Accept, Cookie"
+                    },
+                    {
+                      "key": "Allow",
+                      "value": "GET, HEAD, OPTIONS"
+                    },
+                    {
+                      "key": "X-Frame-Options",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "245"
+                    },
+                    {
+                      "key": "X-Content-Type-Options",
+                      "value": "nosniff"
+                    },
+                    {
+                      "key": "Referrer-Policy",
+                      "value": "same-origin"
+                    },
+                    {
+                      "key": "Cross-Origin-Opener-Policy",
+                      "value": "same-origin"
+                    }
+                  ],
+                  "name": "get-student-by-course-id",
+                  "originalRequest": {
+                    "header": [],
+                    "method": "GET",
+                    "url": {
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "path": [
+                        "api",
+                        "students",
+                        "by-course",
+                        "1",
+                        ""
+                      ],
+                      "port": "8000",
+                      "protocol": "http",
+                      "raw": "http://127.0.0.1:8000/api/students/by-course/1/"
+                    }
+                  },
+                  "status": "OK"
+                }
+              ]
+            },
+            {
+              "name": "update-student",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n    \"student_Name\": \"Rahul Sharma\",\n    \"enrollmentDate\": \"2026-12-03\",\n    \"username\": \"student_rahul\",\n    \"batch\": \"2026-2027\",\n    \"enrollmentNumber\": \"ENR1025\",\n    \"course\": 1\n}"
+                },
+                "header": [],
+                "method": "PUT",
+                "url": {
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "admin",
+                    "1",
+                    ""
+                  ],
+                  "port": "8000",
+                  "protocol": "http",
+                  "raw": "http://127.0.0.1:8000/api/students/admin/1/"
+                }
+              },
+              "response": [
+                {
+                  "_postman_previewlanguage": "json",
+                  "body": "{\n  \"id\": 1,\n  \"student_Name\": \"Rahul Sharma\",\n  \"username\": \"student_rahul\",\n  \"enrollmentDate\": \"2026-12-03\",\n  \"batch\": \"2026-2027\",\n  \"enrollmentNumber\": \"ENR1025\",\n  \"course\": 1,\n  \"course_name\": \"Advanced Python Development\",\n  \"createdAt\": \"2026-12-01T17:31:18.271454Z\",\n  \"updatedAt\": \"2026-12-03T05:17:44.180871Z\"\n}",
+                  "code": 200,
+                  "cookie": [],
+                  "header": [
+                    {
+                      "key": "Date",
+                      "value": "Thu, 03 Dec 2026 05:17:44 GMT"
+                    },
+                    {
+                      "key": "Server",
+                      "value": "WSGIServer/0.2 CPython/3.13.5"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Accept"
+                    },
+                    {
+                      "key": "Allow",
+                      "value": "GET, PUT, PATCH, HEAD, OPTIONS"
+                    },
+                    {
+                      "key": "X-Frame-Options",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "283"
+                    },
+                    {
+                      "key": "X-Content-Type-Options",
+                      "value": "nosniff"
+                    },
+                    {
+                      "key": "Referrer-Policy",
+                      "value": "same-origin"
+                    },
+                    {
+                      "key": "Cross-Origin-Opener-Policy",
+                      "value": "same-origin"
+                    }
+                  ],
+                  "name": "update-student",
+                  "originalRequest": {
+                    "body": {
+                      "mode": "raw",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      },
+                      "raw": "{\n    \"student_Name\": \"Rahul Sharma\",\n    \"enrollmentDate\": \"2026-12-03\",\n    \"username\": \"student_rahul\",\n    \"batch\": \"2026-2027\",\n    \"enrollmentNumber\": \"ENR1025\",\n    \"course\": 1\n}"
+                    },
+                    "header": [],
+                    "method": "PUT",
+                    "url": {
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "path": [
+                        "api",
+                        "students",
+                        "admin",
+                        "1",
+                        ""
+                      ],
+                      "port": "8000",
+                      "protocol": "http",
+                      "raw": "http://127.0.0.1:8000/api/students/admin/1/"
+                    }
+                  },
+                  "status": "OK"
+                }
+              ]
+            }
+          ],
+          "name": "Admin-APIs"
+        },
+        {
+          "auth": {
+            "bearer": [
+              {
+                "key": "token",
+                "type": "string",
+                "value": "{{vault:studentToken}}"
+              }
+            ],
+            "type": "bearer"
+          },
+          "item": [
+            {
+              "name": "getStudentProfile",
+              "request": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "path": [
+                    "api",
+                    "students",
+                    "profile"
+                  ],
+                  "port": "8000",
+                  "protocol": "http",
+                  "raw": "http://127.0.0.1:8000/api/students/profile"
+                }
+              },
+              "response": [
+                {
+                  "_postman_previewlanguage": "json",
+                  "body": "{\n  \"id\": 1,\n  \"student_Name\": \"Rahul Sharma\",\n  \"username\": \"student_rahul\",\n  \"enrollmentDate\": \"2026-12-03\",\n  \"batch\": \"2026-2027\",\n  \"enrollmentNumber\": \"ENR1025\",\n  \"course\": 1,\n  \"course_name\": \"Advanced Python Development\",\n  \"createdAt\": \"2026-12-01T17:31:18.271454Z\",\n  \"updatedAt\": \"2026-12-03T05:17:44.180871Z\"\n}",
+                  "code": 200,
+                  "cookie": [],
+                  "header": [
+                    {
+                      "key": "Date",
+                      "value": "Thu, 03 Dec 2026 09:17:16 GMT"
+                    },
+                    {
+                      "key": "Server",
+                      "value": "WSGIServer/0.2 CPython/3.13.5"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    },
+                    {
+                      "key": "Vary",
+                      "value": "Accept"
+                    },
+                    {
+                      "key": "Allow",
+                      "value": "GET, HEAD, OPTIONS"
+                    },
+                    {
+                      "key": "X-Frame-Options",
+                      "value": "DENY"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "283"
+                    },
+                    {
+                      "key": "X-Content-Type-Options",
+                      "value": "nosniff"
+                    },
+                    {
+                      "key": "Referrer-Policy",
+                      "value": "same-origin"
+                    },
+                    {
+                      "key": "Cross-Origin-Opener-Policy",
+                      "value": "same-origin"
+                    }
+                  ],
+                  "name": "getStudentProfile",
+                  "originalRequest": {
+                    "header": [],
+                    "method": "GET",
+                    "url": {
+                      "host": [
+                        "127",
+                        "0",
+                        "0",
+                        "1"
+                      ],
+                      "path": [
+                        "api",
+                        "students",
+                        "profile"
+                      ],
+                      "port": "8000",
+                      "protocol": "http",
+                      "raw": "http://127.0.0.1:8000/api/students/profile"
+                    }
+                  },
+                  "status": "OK"
+                }
+              ]
+            }
+          ],
+          "name": "Student-API"
+        }
+      ],
+      "name": "student"
+    },
+    {
+      "item": [
+        {
+          "name": "register",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n    \"username\": \"aarti\",\n    \"password\": \"aarti\",\n    \"role\": \"STUDENT\"\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register",
+                ""
+              ],
+              "port": "8000",
+              "protocol": "http",
+              "raw": "http://127.0.0.1:8000/api/auth/register/"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"id\": 3,\n  \"username\": \"aarti\",\n  \"role\": \"STUDENT\"\n}",
+              "code": 201,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Thu, 03 Dec 2026 05:33:11 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.5"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Accept"
+                },
+                {
+                  "key": "Allow",
+                  "value": "POST, OPTIONS"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "44"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "name": "register",
+              "originalRequest": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n    \"username\": \"aarti\",\n    \"password\": \"aarti\",\n    \"role\": \"STUDENT\"\n}"
+                },
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "register",
+                    ""
+                  ],
+                  "port": "8000",
+                  "protocol": "http",
+                  "raw": "http://127.0.0.1:8000/api/auth/register/"
+                }
+              },
+              "status": "Created"
+            }
+          ]
+        },
+        {
+          "name": "login",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n    \"username\": \"student_rahul\",\n    \"password\": \"StudentPassword@123\"\n}\n\n\n// {\n//     \"username\": \"admin_tanmay\",\n//     \"password\": \"AdminPassword@123\"\n// }\n"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login",
+                ""
+              ],
+              "port": "8000",
+              "protocol": "http",
+              "raw": "http://127.0.0.1:8000/api/auth/login/"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"access\": \"{{vault:json_web_token_0101}}\",\n  \"role\": \"STUDENT\"\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "Date",
+                  "value": "Thu, 03 Dec 2026 04:42:35 GMT"
+                },
+                {
+                  "key": "Server",
+                  "value": "WSGIServer/0.2 CPython/3.13.5"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Vary",
+                  "value": "Accept"
+                },
+                {
+                  "key": "Allow",
+                  "value": "POST, OPTIONS"
+                },
+                {
+                  "key": "X-Frame-Options",
+                  "value": "DENY"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "261"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                },
+                {
+                  "key": "Referrer-Policy",
+                  "value": "same-origin"
+                },
+                {
+                  "key": "Cross-Origin-Opener-Policy",
+                  "value": "same-origin"
+                }
+              ],
+              "name": "login",
+              "originalRequest": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\n    \"username\": \"student_rahul\",\n    \"password\": \"StudentPassword@123\"\n}"
+                },
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login",
+                    ""
+                  ],
+                  "port": "8000",
+                  "protocol": "http",
+                  "raw": "http://127.0.0.1:8000/api/auth/login/"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        }
+      ],
+      "name": "auth"
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0vcm",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0om2",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1ahs",
+      "secret": true
+    }
+  ]
+}
