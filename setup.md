@@ -15,13 +15,13 @@ Make sure the following software is installed:
 Clone the project repository:
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/tanmay-rupyz/django-school-college-project.git
 ```
 
 Navigate into the project directory:
 
 ```bash
-cd <PROJECT_DIRECTORY>
+cd django-school-college-project
 ```
 
 ## Step 2: Configure Environment Variables

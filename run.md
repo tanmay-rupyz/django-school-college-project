@@ -63,7 +63,7 @@ docker compose logs -f db
 
 Press `Ctrl + C` to stop following the logs. The containers will continue running.
 
-## Step 5: Stop the Application
+## Step 5: To Stop the Application
 
 To stop the application and remove its containers:
 
@@ -73,57 +73,12 @@ docker compose down
 
 **Note:** This does not delete the PostgreSQL volume. Your database data remains persistent.
 
-## Step 6: Restart the Application
+## Step 6: To Restart the Application
 
 To restart the existing containers:
 
 ```bash
 docker compose restart
-```
-
-## Step 7: Check Container Status
-
-```bash
-docker compose ps -a
-```
-
-## Step 8: Access PostgreSQL
-
-Open the PostgreSQL interactive terminal:
-
-```bash
-docker compose exec db psql -U admin -d studentdb
-```
-
-Useful PostgreSQL commands:
-
-```sql
-\l       -- List databases
-\dt      -- List tables
-\du      -- List users
-\q       -- Exit PostgreSQL
-```
-
-Replace `admin` and `studentdb` with your configured database username and database name if you changed them in `.env`.
-
-## Step 9: Execute Django Management Commands
-
-Create a Django superuser:
-
-```bash
-docker compose exec backend python manage.py createsuperuser
-```
-
-Check migration status:
-
-```bash
-docker compose exec backend python manage.py showmigrations
-```
-
-Apply migrations manually:
-
-```bash
-docker compose exec backend python manage.py migrate
 ```
 
 ## Important Notes
